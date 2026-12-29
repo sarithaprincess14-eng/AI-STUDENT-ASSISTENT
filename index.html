@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Student Assistant — Your Smart Learning Companion</title>
+  <!-- Optional Google Font with clean system font fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ======================== NAVIGATION BAR ======================== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+            <path d="M6 12v5c3 3 9 3 12 0v-5" />
+          </svg>
+        </span>
+        <span class="brand-text">AI Student Assistant</span>
+      </a>
+
+      <!-- Mobile menu button -->
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#dashboard" class="nav-link">Dashboard</a>
+        <a href="#chat" class="nav-link">AI Chat</a>
+        <a href="#planner" class="nav-link">Planner</a>
+        <a href="#notes" class="nav-link">Notes</a>
+        <a href="#quiz" class="nav-link">Quiz</a>
+        <a href="#about" class="nav-link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================== HOME / HERO SECTION ======================== -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="hero-badge">✨ All-in-One College Study Hub</span>
+          <h1 class="hero-title">AI Student Assistant</h1>
+          <p class="hero-subtitle">Your Smart Learning Companion</p>
+          <p class="hero-description">
+            Stay organized, study smarter, and boost your academic confidence.
+            Ask quick study questions, plan daily tasks, save organized lecture
+            notes, and test your knowledge with interactive quizzes — all in one
+            clean dashboard.
+          </p>
+          <div class="hero-actions">
+            <a href="#dashboard" class="btn btn-primary" id="getStartedBtn">
+              Get Started
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a href="#chat" class="btn btn-secondary">Try AI Chat</a>
+          </div>
+        </div>
+
+        <!-- Visual Student Preview Card -->
+        <div class="hero-visual" aria-hidden="true">
+          <div class="preview-card">
+            <div class="preview-header">
+              <span class="preview-dot blue"></span>
+              <span class="preview-dot purple"></span>
+              <span class="preview-dot sky"></span>
+              <span class="preview-title">Today's Study Snapshot</span>
+            </div>
+            <div class="preview-chat">
+              <div class="mini-bubble user">How do I prepare for finals?</div>
+              <div class="mini-bubble bot">Try the Pomodoro technique: 25 mins focused study + 5 min break!</div>
+            </div>
+            <div class="preview-mini-grid">
+              <div class="mini-stat blue-tint">
+                <strong>4</strong>
+                <span>Study Tasks</span>
+              </div>
+              <div class="mini-stat purple-tint">
+                <strong>3</strong>
+                <span>Saved Notes</span>
+              </div>
+              <div class="mini-stat sky-tint">
+                <strong>6</strong>
+                <span>Quiz Questions</span>
+              </div>
+            </div>
+            <div class="preview-tip">
+              <span>💡</span>
+              <p><strong>Daily Tip:</strong> Review your lecture notes within 24 hours to remember more.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== DASHBOARD SECTION ======================== -->
+    <section id="dashboard" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Overview</span>
+          <h2>Student Dashboard</h2>
+          <p>Welcome back, Alex! Here is your live study progress for today.</p>
+        </div>
+
+        <!-- Live Stats Grid -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon icon-blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 11l3 3L22 4" />
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+              </svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Tasks Completed</span>
+              <strong class="stat-value" id="statTasks">0 / 0</strong>
+              <div class="progress-bar">
+                <div class="progress-fill" id="taskProgressBar" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon icon-purple" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" />
+              </svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Saved Notes</span>
+              <strong class="stat-value" id="statNotes">0</strong>
+              <span class="stat-meta">Ready for revision</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon icon-sky" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                <path d="M12 17h.01" />
+              </svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Quizzes Taken</span>
+              <strong class="stat-value" id="statQuizzes">0</strong>
+              <span class="stat-meta">Practice builds mastery</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon icon-violet" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+                <path d="M4 22h16" />
+                <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+                <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+                <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+              </svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-label">Best Quiz Score</span>
+              <strong class="stat-value" id="statBestScore">—</strong>
+              <span class="stat-meta">Keep aiming higher!</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Jump Cards -->
+        <div class="quick-grid">
+          <a href="#chat" class="quick-card">
+            <span class="quick-emoji" aria-hidden="true">🤖</span>
+            <h3>AI Chat Assistant</h3>
+            <p>Ask study questions and get instant beginner-friendly tips.</p>
+          </a>
+          <a href="#planner" class="quick-card">
+            <span class="quick-emoji" aria-hidden="true">🗓️</span>
+            <h3>Study Planner</h3>
+            <p>Add daily tasks, set priorities, and check off completed goals.</p>
+          </a>
+          <a href="#notes" class="quick-card">
+            <span class="quick-emoji" aria-hidden="true">📝</span>
+            <h3>Notes Section</h3>
+            <p>Write, edit, search, and save lecture notes in your browser.</p>
+          </a>
+          <a href="#quiz" class="quick-card">
+            <span class="quick-emoji" aria-hidden="true">🎯</span>
+            <h3>Quiz Section</h3>
+            <p>Test your knowledge with multiple-choice questions and scores.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== AI CHAT ASSISTANT ======================== -->
+    <section id="chat" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Smart Help</span>
+          <h2>AI Chat Assistant</h2>
+          <p>Ask a question about studying, coding, exams, or time management.</p>
+        </div>
+
+        <div class="chat-card">
+          <!-- Chat Header -->
+          <div class="chat-header">
+            <div class="chat-agent">
+              <div class="agent-avatar" aria-hidden="true">🤖</div>
+              <div>
+                <h3>StudyBot</h3>
+                <span class="agent-status">
+                  <span class="status-dot"></span> Online • Built-in Demo AI
+                </span>
+              </div>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="clearChatBtn">
+              Clear Chat
+            </button>
+          </div>
+
+          <!-- Chat Messages Area -->
+          <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+
+          <!-- Quick Prompt Suggestions -->
+          <div class="prompt-suggestions" aria-label="Sample questions">
+            <button type="button" class="prompt-chip" data-prompt="Give me study tips for exams">Exam study tips</button>
+            <button type="button" class="prompt-chip" data-prompt="How can I manage my time better?">Time management</button>
+            <button type="button" class="prompt-chip" data-prompt="Explain HTML, CSS, and JavaScript">HTML vs CSS vs JS</button>
+            <button type="button" class="prompt-chip" data-prompt="How do I write better notes?">Better note-taking</button>
+          </div>
+
+          <!-- Chat Input Form -->
+          <form class="chat-form" id="chatForm">
+            <input
+              type="text"
+              id="chatInput"
+              placeholder="Type your question here... (e.g., How do loops work?)"
+              autocomplete="off"
+              required
+            />
+            <button type="submit" class="btn btn-primary">
+              Send
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true">
+                <path d="M22 2L11 13" />
+                <path d="M22 2l-7 20-4-9-9-4 20-7z" />
+              </svg>
+            </button>
+          </form>
+        </div>
+        <p class="helper-note">
+          Note: StudyBot uses built-in smart demo responses in JavaScript so it works instantly without an API key or backend server.
+        </p>
+      </div>
+    </section>
+
+    <!-- ======================== STUDY PLANNER SECTION ======================== -->
+    <section id="planner" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Stay Organized</span>
+          <h2>Study Planner</h2>
+          <p>Add your daily study tasks and mark them as completed as you go.</p>
+        </div>
+
+        <div class="two-col-layout">
+          <!-- Add Task Form -->
+          <div class="card">
+            <h3 class="card-title">Add New Task</h3>
+            <form id="taskForm" class="form-stack">
+              <div class="form-group">
+                <label for="taskTitle">Task Name</label>
+                <input
+                  type="text"
+                  id="taskTitle"
+                  placeholder="e.g., Finish Physics Lab Report"
+                  required
+                />
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="taskSubject">Subject</label>
+                  <select id="taskSubject">
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="Physics">Physics</option>
+                    <option value="English">English</option>
+                    <option value="General">General</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="taskPriority">Priority</label>
+                  <select id="taskPriority">
+                    <option value="High">High</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="Low">Low</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="taskDue">Due Date</label>
+                <input type="date" id="taskDue" />
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block">+ Add Task</button>
+            </form>
+          </div>
+
+          <!-- Task List Card -->
+          <div class="card">
+            <div class="card-header-row">
+              <div>
+                <h3 class="card-title">My Task List</h3>
+                <span class="muted-text" id="pendingCount">0 pending tasks</span>
+              </div>
+              <div class="filter-group" role="tablist" aria-label="Filter tasks">
+                <button type="button" class="filter-btn active" data-filter="all">All</button>
+                <button type="button" class="filter-btn" data-filter="pending">Pending</button>
+                <button type="button" class="filter-btn" data-filter="completed">Completed</button>
+              </div>
+            </div>
+
+            <ul class="task-list" id="taskList"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== NOTES SECTION ======================== -->
+    <section id="notes" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Capture Ideas</span>
+          <h2>Study Notes</h2>
+          <p>Write, save, edit, and search your class notes in one place.</p>
+        </div>
+
+        <div class="two-col-layout notes-layout">
+          <!-- Note Editor Form -->
+          <div class="card">
+            <h3 class="card-title" id="noteFormTitle">Write a New Note</h3>
+            <form id="noteForm" class="form-stack">
+              <input type="hidden" id="noteEditId" value="" />
+
+              <div class="form-group">
+                <label for="noteTitle">Note Title</label>
+                <input
+                  type="text"
+                  id="noteTitle"
+                  placeholder="e.g., JavaScript Basics"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="noteSubject">Subject</label>
+                <select id="noteSubject">
+                  <option value="Computer Science">Computer Science</option>
+                  <option value="Mathematics">Mathematics</option>
+                  <option value="Physics">Physics</option>
+                  <option value="English">English</option>
+                  <option value="Study Tips">Study Tips</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="noteContent">Note Content</label>
+                <textarea
+                  id="noteContent"
+                  rows="6"
+                  placeholder="Write your key points, formulas, or reminders here..."
+                  required
+                ></textarea>
+              </div>
+
+              <div class="button-row">
+                <button type="submit" class="btn btn-primary" id="saveNoteBtn">Save Note</button>
+                <button type="button" class="btn btn-outline hidden" id="cancelEditBtn">Cancel</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Saved Notes List -->
+          <div class="notes-panel">
+            <div class="notes-toolbar">
+              <input
+                type="search"
+                id="noteSearch"
+                class="search-input"
+                placeholder="Search saved notes..."
+                aria-label="Search saved notes"
+              />
+              <span class="badge-pill" id="notesCount">0 notes</span>
+            </div>
+            <div class="notes-grid" id="notesGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== QUIZ SECTION ======================== -->
+    <section id="quiz" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Test Yourself</span>
+          <h2>Quick Study Quiz</h2>
+          <p>Select the best answer for each question to check your score.</p>
+        </div>
+
+        <div class="quiz-card" id="quizCard">
+          <!-- Active Quiz View -->
+          <div id="quizActive">
+            <div class="quiz-top">
+              <span class="quiz-step" id="quizProgressText">Question 1 of 6</span>
+              <span class="quiz-score-pill">Score: <strong id="quizCurrentScore">0</strong></span>
+            </div>
+            <div class="progress-bar quiz-progress">
+              <div class="progress-fill" id="quizProgressBar" style="width: 0%"></div>
+            </div>
+
+            <span class="subject-badge" id="quizCategory">Web Development</span>
+            <h3 class="quiz-question" id="quizQuestion">Loading question...</h3>
+
+            <div class="quiz-options" id="quizOptions"></div>
+
+            <div class="quiz-feedback hidden" id="quizFeedback" role="status"></div>
+
+            <div class="quiz-footer">
+              <button type="button" class="btn btn-primary" id="nextQuestionBtn" disabled>
+                Next Question
+              </button>
+            </div>
+          </div>
+
+          <!-- Quiz Result View -->
+          <div id="quizResult" class="quiz-result hidden">
+            <div class="result-trophy" aria-hidden="true">🏆</div>
+            <h3>Quiz Completed!</h3>
+            <p class="result-score" id="finalScore">0 / 6</p>
+            <p class="result-percent" id="finalPercent">0%</p>
+            <p class="result-message" id="resultMessage">Great effort!</p>
+
+            <div class="quiz-review" id="quizReview"></div>
+
+            <button type="button" class="btn btn-primary" id="restartQuizBtn">
+              Retake Quiz
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== ABOUT SECTION ======================== -->
+    <section id="about" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">About Us</span>
+          <h2>How AI Student Assistant Helps You</h2>
+          <p>
+            Designed for college students who want a simple, distraction-free
+            space to manage their daily academic life.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-card">
+            <div class="about-icon icon-blue" aria-hidden="true">💬</div>
+            <h3>Instant Study Q&amp;A</h3>
+            <p>
+              Get quick explanations, study strategies, and coding refreshers
+              inside an easy-to-use chat window whenever you feel stuck.
+            </p>
+          </div>
+
+          <div class="about-card">
+            <div class="about-icon icon-purple" aria-hidden="true">📅</div>
+            <h3>Clear Daily Planning</h3>
+            <p>
+              Break big assignments into manageable tasks, assign subjects and
+              priorities, and track completion right on your dashboard.
+            </p>
+          </div>
+
+          <div class="about-card">
+            <div class="about-icon icon-sky" aria-hidden="true">📚</div>
+            <h3>Organized Notes</h3>
+            <p>
+              Keep formulas, lecture summaries, and exam reminders searchable
+              and saved automatically inside your browser storage.
+            </p>
+          </div>
+
+          <div class="about-card">
+            <div class="about-icon icon-violet" aria-hidden="true">✅</div>
+            <h3>Active Self-Testing</h3>
+            <p>
+              Reinforce what you learn with bite-sized multiple-choice quizzes,
+              instant explanations, and score tracking over time.
+            </p>
+          </div>
+        </div>
+
+        <div class="tech-banner">
+          <div>
+            <h3>Beginner-Friendly &amp; Privacy First</h3>
+            <p>
+              Built with clean <strong>HTML</strong>, <strong>CSS</strong>, and
+              <strong>JavaScript</strong> — no complicated frameworks, no login
+              required, and all your notes and tasks stay safely on your device
+              using <code>localStorage</code>.
+            </p>
+          </div>
+          <a href="#home" class="btn btn-secondary">Back to Top</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================== FOOTER ======================== -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <strong>AI Student Assistant</strong>
+        <p>Your Smart Learning Companion for everyday college success.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#dashboard">Dashboard</a>
+        <a href="#chat">AI Chat</a>
+        <a href="#planner">Planner</a>
+        <a href="#notes">Notes</a>
+        <a href="#quiz">Quiz</a>
+      </div>
+      <p class="footer-copy">© 2026 AI Student Assistant. Made for students.</p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
